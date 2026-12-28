@@ -1,3 +1,10 @@
+# frozen_string_literal: true
+
 module GoogleNews
-  VERSION = '0.1.0'.freeze
+  # Current gem version.
+  #
+  # @example
+  #   GoogleNews::VERSION
+  #   # => "0.2.0"
+  VERSION = '0.2.0'.freeze
 end

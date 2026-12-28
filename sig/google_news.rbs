@@ -1,0 +1,111 @@
+module GoogleNews
+  VERSION: String
+
+  HEADLINES_RSS: String
+  TOPICS_RSS: String
+  GEO_RSS: String
+  SEARCH_RSS: String
+  TOPICS: Array[String]
+  DEFAULT_OPEN_TIMEOUT: Integer
+  DEFAULT_READ_TIMEOUT: Integer
+  DEFAULT_USER_AGENT: String
+  WHEN_PERIOD_REGEX: Regexp
+  DATE_STRING_REGEX: Regexp
+  FETCH_ERRORS: Array[singleton(Exception)]
+
+  interface _DateLike
+    def strftime: (String format) -> String
+  end
+
+  interface _OutputStream
+    def puts: (*untyped args) -> void
+  end
+
+  type date_param = String | Time | _DateLike | nil
+  type description_item = Hash[Symbol, String | nil]
+  type news_item = Hash[Symbol, String | Time | Array[description_item] | untyped]
+
+  class Error < StandardError
+  end
+
+  class InvalidTopicError < Error
+  end
+
+  class FetchError < Error
+    attr_reader url: String?
+    attr_reader original_error: Exception?
+
+    def initialize: (?String? message, ?url: String?, ?original_error: Exception?) -> void
+  end
+
+  def self.headlines: (
+    ?country: String,
+    ?language: String,
+    ?n: Integer?,
+    ?open_timeout: Numeric,
+    ?read_timeout: Numeric,
+    ?user_agent: String,
+    ?raise_on_error: bool
+  ) -> Array[news_item]
+
+  def self.topic: (
+    String | Symbol topic_name,
+    ?country: String,
+    ?language: String,
+    ?n: Integer?,
+    ?open_timeout: Numeric,
+    ?read_timeout: Numeric,
+    ?user_agent: String,
+    ?raise_on_error: bool
+  ) -> Array[news_item]
+
+  def self.geo: (
+    String position,
+    ?country: String,
+    ?language: String,
+    ?n: Integer?,
+    ?open_timeout: Numeric,
+    ?read_timeout: Numeric,
+    ?user_agent: String,
+    ?raise_on_error: bool
+  ) -> Array[news_item]
+
+  def self.search: (
+    String query,
+    ?country: String,
+    ?language: String,
+    ?n: Integer?,
+    ?when_period: String?,
+    ?after: date_param,
+    ?before: date_param,
+    ?open_timeout: Numeric,
+    ?read_timeout: Numeric,
+    ?user_agent: String,
+    ?raise_on_error: bool
+  ) -> Array[news_item]
+
+  def self.website: (
+    String site,
+    ?String? query,
+    ?country: String,
+    ?language: String,
+    ?n: Integer?,
+    ?when_period: String?,
+    ?after: date_param,
+    ?before: date_param,
+    ?open_timeout: Numeric,
+    ?read_timeout: Numeric,
+    ?user_agent: String,
+    ?raise_on_error: bool
+  ) -> Array[news_item]
+
+  class CLI
+    FORMATS: Array[String]
+
+    def self.run: (
+      ?Array[String] args,
+      ?stdout: _OutputStream,
+      ?stderr: _OutputStream
+    ) -> Integer
+  end
+end

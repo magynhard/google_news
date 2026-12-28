@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <filter id="shadowD" x="-12%" y="-12%" width="124%" height="130%">
+      <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#0F172A" flood-opacity="0.16"/>
+    </filter>
+    <linearGradient id="badgeGradD" x1="316" y1="308" x2="452" y2="444" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F43F5E"/>
+      <stop offset="100%" stop-color="#9F1239"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Back card (Yellow accent - clearly visible top-left) -->
+  <g transform="rotate(-7 240 200)" filter="url(#shadowD)">
+    <rect x="86" y="72" width="310" height="196" rx="22" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="4"/>
+    <path d="M108 72 H112 V268 H108 A22 22 0 0 1 86 246 V94 A22 22 0 0 1 108 72 Z" fill="#FBBC04"/>
+    <rect x="134" y="102" width="194" height="16" rx="6" fill="#94A3B8"/>
+    <rect x="134" y="132" width="142" height="12" rx="6" fill="#CBD5E1"/>
+  </g>
+
+  <!-- Middle card (Green accent - clearly visible middle-right) -->
+  <g transform="rotate(4 260 250)" filter="url(#shadowD)">
+    <rect x="108" y="148" width="312" height="206" rx="22" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="4"/>
+    <path d="M130 148 H134 V354 H130 A22 22 0 0 1 108 332 V170 A22 22 0 0 1 130 148 Z" fill="#34A853"/>
+    <rect x="156" y="178" width="196" height="16" rx="6" fill="#64748B"/>
+    <rect x="156" y="208" width="146" height="12" rx="6" fill="#CBD5E1"/>
+  </g>
+
+  <!-- Front card (Blue accent) -->
+  <g filter="url(#shadowD)">
+    <rect x="68" y="218" width="324" height="210" rx="26" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="5"/>
+    <path d="M94 218 H100 V428 H94 A26 26 0 0 1 68 402 V244 A26 26 0 0 1 94 218 Z" fill="#4285F4"/>
+    <rect x="94" y="218" width="6" height="210" fill="#4285F4"/>
+
+    <!-- Headline content -->
+    <rect x="124" y="254" width="224" height="20" rx="8" fill="#1E293B"/>
+    <rect x="124" y="286" width="166" height="14" rx="6" fill="#64748B"/>
+    <line x1="124" y1="320" x2="348" y2="320" stroke="#E2E8F0" stroke-width="4" stroke-linecap="round"/>
+
+    <!-- Bottom mini rows with topic pills -->
+    <rect x="124" y="342" width="44" height="18" rx="9" fill="#DBEAFE"/>
+    <rect x="182" y="344" width="136" height="14" rx="6" fill="#475569"/>
+    <rect x="124" y="378" width="44" height="18" rx="9" fill="#FEE2E2"/>
+    <rect x="182" y="380" width="120" height="14" rx="6" fill="#94A3B8"/>
+  </g>
+
+  <!-- Ruby-Red RSS Rounded Square Emblem overlapping bottom-right -->
+  <g filter="url(#shadowD)">
+    <rect x="316" y="308" width="136" height="136" rx="34" fill="url(#badgeGradD)" stroke="#FFFFFF" stroke-width="8"/>
+    <circle cx="356" cy="404" r="12" fill="#FFFFFF"/>
+    <path d="M348 368 A44 44 0 0 1 392 412" fill="none" stroke="#FFFFFF" stroke-width="14" stroke-linecap="round"/>
+    <path d="M348 336 A76 76 0 0 1 424 412" fill="none" stroke="#FFFFFF" stroke-width="14" stroke-linecap="round"/>
+  </g>
+</svg>
